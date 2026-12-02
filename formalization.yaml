@@ -1,0 +1,101 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 652: Product Lower Bound for Distinct Distances"
+  description: >-
+    A self-contained Lean 4 / Mathlib formalization of the distinct-distances product lower
+    bound for Erdős Problem 652: there exists a constant c > 0 (specifically the sharp
+    constant c = 1/4) such that for every finite planar point set P ⊆ ℝ² and any two distinct
+    points p, q ∈ P, c · |P| ≤ R(p) · R(q), where R(x) = |{‖y - x‖ : y ∈ P \ {x}}| denotes
+    the number of distinct distances from x to the other points of P. The proof shows via the
+    two-dimensional Lagrange identity that each distance pair (dist x p, dist x q) has fiber
+    size at most 2, then sums over the product of the two distance sets to obtain
+    |P| ≤ 4 · R(p) · R(q). The statement matches Erdos652.erdos_652.variants.product in
+    google-deepmind/formal-conjectures at pinned commit
+    fd5737c67684dc91279cdb2d54f7627e5e924b3c verbatim.
+  authors:
+    - "Drew Garman (@idirectships)"
+  license: "MIT"
+  responsible_maintainers:
+    - "Drew Garman (@idirectships)"
+
+classification:
+  arxiv: ["math.CO", "math.MG"]
+  msc2020: ["52C10", "05D99"]
+
+sources:
+  - title: "On bipartite distinct distances in the plane"
+    authors:
+      - "Surya Mathialagan"
+    type: "article"
+    location: "Electron. J. Combin. 28 (2021), no. 4, Paper No. 4.33, 25 pp."
+    id: "https://doi.org/10.37236/9687"
+    relationship: "background"
+    note: "Context for Erdős Problem 652 and the elementary two-center product bound R(x₁)R(x₂) ≫ n."
+    author_endorsement: "n/a"
+  - title: "Erdős Problem 652 (Formal Conjectures statement erdos_652.variants.product)"
+    contributors:
+      - name: "Thomas Bloom"
+        role: "problem-list curator"
+      - name: "The Formal Conjectures Authors"
+        role: "statement formalizer"
+    id: "https://www.erdosproblems.com/652"
+    type: "formalization"
+    location: "https://github.com/google-deepmind/formal-conjectures/blob/fd5737c67684dc91279cdb2d54f7627e5e924b3c/FormalConjectures/ErdosProblems/652.lean"
+    relationship: "adapts"
+    note: "Pinned to commit fd5737c67684dc91279cdb2d54f7627e5e924b3c. Reproduces distinctDistancesFrom and erdos_652.variants.product verbatim on top of Mathlib."
+    license: "Apache-2.0"
+    author_endorsement: "not-contacted"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Proves Erdos652.erdos_652.variants.product completely with zero sorries, zero
+    native_decide, and only standard Lean axioms [propext, Classical.choice, Quot.sound],
+    achieving the sharp constant c = 1/4. The remaining variants and main conjecture
+    erdos_652 are outside scope.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["gpt-6.2-astra"]
+      framework: "Lean 4 / Mathlib interactive proof development"
+      tool_setup: "AI-assisted proof engineering verified with Lean 4.35.0 kernel and Mathlib"
+  notes: >-
+    Theorem signature and supporting definition distinctDistancesFrom were audited line-by-line
+    against upstream FormalConjectures/ErdosProblems/652.lean and
+    FormalConjecturesForMathlib/Geometry/Metric.lean at commit
+    fd5737c67684dc91279cdb2d54f7627e5e924b3c; all proofs are machine-checked by Lean's kernel.
+
+fidelity:
+  divergences: >-
+    None. Erdos652.erdos_652.variants.product and distinctDistancesFrom are reproduced verbatim
+    from FormalConjectures/ErdosProblems/652.lean and
+    FormalConjecturesForMathlib/Geometry/Metric.lean at pinned commit
+    fd5737c67684dc91279cdb2d54f7627e5e924b3c using only standard Mathlib imports.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Drew Garman"
+  notes: >-
+    Verified exact statement correspondence against FormalConjectures/ErdosProblems/652.lean,
+    confirmed zero warnings/errors under lake --wfail build Erdos652 Solution, confirmed exact
+    type equality between Challenge and Solution environments, and verified #print axioms
+    reports only [propext, Classical.choice, Quot.sound].
+
+alignment:
+  namespace: "Erdos652"
+  statements:
+    - source: "Erdős Problem 652 / FormalConjectures 652.lean product"
+      lean: "Erdos652.erdos_652.variants.product"
+      module: "Erdos652"
+      status: "proved"
+      note: "Exact match to upstream signature; proved with sharp constant c = 1/4 via 2D circle-intersection fiber counting."
+
+acknowledgements: "Built with Lean 4 and Mathlib."
